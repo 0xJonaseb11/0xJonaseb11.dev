@@ -1,61 +1,71 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import AppBanner from "../components/shared/AppBanner";
-import CreativeBackground from "../components/shared/CreativeBackground";
-import ProjectsGrid from "../components/projects/ProjectsGrid";
-import { ProjectsProvider } from "../context/ProjectsContext";
-import Button from "../components/reusable/Button";
-import Doings from "../components/Doings/Doings";
-import Testimonials from "../components/Testimonials/Testimonials";
+import { FiArrowRight, FiMail, FiMapPin, FiPlus } from "react-icons/fi";
+import { SocialLinks, email } from "../components/shared/AppFooter";
+import ProjectGrid from "../components/ProjectGrid";
+import { projects } from "../data/projects";
+import { experience } from "../data/experience";
+import kigali from "../media/kigali.webp";
 
-const Home = () => {
+const clock = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Africa/Kigali", hour: "2-digit", minute: "2-digit",
+});
+
+function Kigali() {
+  const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    const handleHashScroll = () => {
-      if (window.location.hash === "#support-my-work") {
-        const target = document.getElementById("support-my-work");
-        if (target) {
-          setTimeout(
-            () =>
-              target.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-              }),
-            100
-          );
-        }
-      }
-    };
-
-    handleHashScroll();
-    window.addEventListener("hashchange", handleHashScroll);
-    return () => window.removeEventListener("hashchange", handleHashScroll);
+    const timer = setInterval(() => setNow(new Date()), 10000);
+    return () => clearInterval(timer);
   }, []);
 
   return (
-    <div className="container mx-auto w-full relative min-h-screen">
-      <CreativeBackground />
-      <div className="relative z-10 pt-4">
-        <AppBanner></AppBanner>
-
-      <Doings />
-
-      <ProjectsProvider>
-        <ProjectsGrid />
-      </ProjectsProvider>
-      <div className="mt-8 sm:mt-10 flex justify-center">
-        <Link
-          to="/projects"
-          className="font-general-medium flex items-center px-6 py-3 rounded-lg shadow-lg hover:shadow-xl bg-indigo-500 hover:bg-indigo-600 focus:ring-1 focus:ring-indigo-900 text-white text-lg sm:text-xl duration-300"
-          aria-label="More Projects"
-        >
-          <Button title="More Projects" />
-        </Link>
-      </div>
-
-      <Testimonials />
-      </div>
-    </div>
+    <figure className="kigali">
+      <img src={kigali} width="1350" height="729" alt="An ink illustration of Kigali among the hills" />
+      <figcaption className="flex items-center justify-center gap-2">
+        <FiMapPin aria-hidden="true" /> Kigali, Rwanda
+        <span aria-hidden="true">·</span>
+        <time dateTime={now.toISOString()}>{clock.format(now)} CAT</time>
+      </figcaption>
+    </figure>
   );
-};
+}
 
-export default Home;
+export default function Home() {
+  return (
+    <>
+      <section className="hero grid items-center">
+        <div>
+          <h1>Fullstack <br />Software <em>Engineer</em></h1>
+          <p className="intro">I build Web2 and Web3 products, from the interfaces people use to the machine learning pipelines and smart contracts behind them.</p>
+          <div className="hero-links flex flex-wrap items-center">
+            <a className="button" href={`mailto:${email}`}><FiMail aria-hidden="true" />Get in touch</a>
+            <SocialLinks compact />
+          </div>
+        </div>
+        <Kigali />
+      </section>
+      <section id="work" className="section">
+        <div className="section-title flex items-center justify-between gap-2">
+          <h2>Selected work</h2>
+          <Link className="text-link" to="/projects">All projects <FiArrowRight /></Link>
+        </div>
+        <ProjectGrid items={projects.slice(0, 3)} />
+      </section>
+      <section id="experience" className="section">
+        <div className="section-title flex items-center justify-between">
+          <h2>Experience</h2>
+          <Link className="text-link" to="#resume" state={{ fromExperience: true }}>View résumé <FiArrowRight /></Link>
+        </div>
+        {experience.map(({company, role, dates, detail}) => (
+          <details key={company} className="job">
+            <summary>
+              <strong>{company}</strong><span>{role}</span><small>{dates}</small><FiPlus aria-hidden="true" />
+            </summary>
+            <p>{detail}</p>
+          </details>
+        ))}
+        <p className="credential">Atrium Academy · Uniswap Hook Incubator (UHI11) graduate</p>
+      </section>
+    </>
+  );
+}

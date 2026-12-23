@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none" stroke="#c1f3c8" stroke-width="1.6" stroke-linejoin="round">
+  <defs>
+    <g id="ring" stroke-width=".65">
+      <ellipse rx="196" ry="100" />
+      <ellipse rx="196" ry="100" transform="rotate(6)" />
+      <ellipse rx="196" ry="100" transform="rotate(12)" />
+      <ellipse rx="196" ry="100" transform="rotate(18)" />
+      <ellipse rx="196" ry="100" transform="rotate(24)" />
+    </g>
+    <g id="coin">
+      <circle cy="7" r="53" fill="#123f37"/>
+      <circle r="53" fill="#c1f3c8"/>
+      <circle r="48" stroke="#123f37" stroke-dasharray="1 2" stroke-width="4"/>
+      <circle r="42" fill="#123f37"/>
+      <circle r="38" stroke-width=".6"/>
+    </g>
+  </defs>
+  <path fill="#123f37" stroke="none" d="M0 0h400v220H0z"/>
+  <g transform="translate(200 110)" opacity=".22">
+    <use href="#ring" transform="rotate(-42)"/>
+    <use href="#ring" transform="rotate(-12)"/>
+    <use href="#ring" transform="rotate(18)"/>
+  </g>
+  <g stroke-width="2" stroke-linecap="round">
+    <path d="M116 98Q167 2 269 54L254 56M269 54L262 40"/>
+    <path d="M284 122Q233 218 131 166L146 164M131 166L138 180"/>
+  </g>
+  <g transform="translate(145 94) rotate(-15)">
+    <use href="#coin" />
+    <path stroke-width="5" d="M14-12C10-26-16-21-14-9S15-3 14 10-12 24-15 11M0-27v54"/>
+  </g>
+  <g transform="translate(251 121) rotate(12)">
+    <use href="#coin" />
+    <text font-family="Georgia,serif" font-weight="bold" font-size="29" y="10" fill="#c1f3c8" stroke="none" text-anchor="middle">RWF</text>
+  </g>
+</svg>
