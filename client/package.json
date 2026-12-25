@@ -8,7 +8,7 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-icons": "^4.11.0",
-    "react-pdf": "^10.5.0",
+    "react-pdf": "^11.1.0",
     "react-router-dom": "^7.18.8"
   },
   "scripts": {
